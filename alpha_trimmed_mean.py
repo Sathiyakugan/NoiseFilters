@@ -29,7 +29,7 @@ def alpha_trimmed_mean(image, d, boxsize=3):
 
 alpha_gauss = alpha_trimmed_mean(gauss_image, d = 2, boxsize= 3)
 
-import scipy.misc
-scipy.misc.imsave('out_alpha_trimmed_mean.jpg', alpha_gauss)
+from PIL import Image
+Image.fromarray(alpha_gauss).save('out_alpha_trimmed_mean.jpg')
 
 plot_image(gauss_image,alpha_gauss)
